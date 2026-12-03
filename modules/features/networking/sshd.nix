@@ -13,6 +13,13 @@ lib.custom.mkFeature {
         PasswordAuthentication = false;
         KbdInteractiveAuthentication = false;
         PermitRootLogin = "prohibit-password";
+
+        # postquantum crypto
+        KexAlgorithms = [
+          "mlkem768x25519-sha256"
+          "sntrup761x25519-sha512"
+          "sntrup761x25519-sha512@openssh.com"
+        ];
       };
       openFirewall = true;
     };

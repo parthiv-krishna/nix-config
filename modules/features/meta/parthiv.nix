@@ -47,10 +47,6 @@ lib.custom.mkFeature {
           "video"
           "wheel"
         ];
-        openssh.authorizedKeys.keys = [
-          # parthiv@icicle
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDn4cP5Vjigpv2s3CVWSQc3VlmlnxJqfcYMku3Dwbi2k"
-        ];
       };
 
       home-manager = homeManagerConfig inputs config.system.stateVersion;

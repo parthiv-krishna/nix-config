@@ -23,7 +23,10 @@
         zip.enable = lib.mkDefault true;
       };
 
-      networking.tailscale.enable = lib.mkDefault true;
+      networking = {
+        ssh.enable = lib.mkDefault true;
+        tailscale.enable = lib.mkDefault true;
+      };
 
       meta = {
         auto-upgrade.enable = lib.mkDefault true;
