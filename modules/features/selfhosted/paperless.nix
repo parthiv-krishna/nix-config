@@ -66,11 +66,11 @@ lib.custom.mkSelfHostedFeature {
         templates."paperless/environment" = {
           content = ''
             PAPERLESS_APPS=allauth.socialaccount.providers.openid_connect
-            PAPERLESS_SOCIALACCOUNT_PROVIDERS={"openid_connect":{"SCOPE":["openid","profile","email"],"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"authelia","name":"${domain} SSO","client_id":"${
+            PAPERLESS_SOCIALACCOUNT_PROVIDERS='{"openid_connect":{"SCOPE":["openid","profile","email"],"OAUTH_PKCE_ENABLED":true,"APPS":[{"provider_id":"authelia","name":"${domain} SSO","client_id":"${
               config.sops.placeholder."${secretsRoot}/client_id"
             }","secret":"${
               config.sops.placeholder."${secretsRoot}/client_secret_orig"
-            }","settings":{"server_url":"${lib.custom.mkPublicHttpsUrl config.constants "login"}","token_auth_method":"client_secret_basic"}}]}}
+            }","settings":{"server_url":"${lib.custom.mkPublicHttpsUrl config.constants "login"}","token_auth_method":"client_secret_basic"}}]}}'
           '';
           mode = "0444";
         };
