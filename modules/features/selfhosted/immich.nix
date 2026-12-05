@@ -60,7 +60,7 @@ lib.custom.mkSelfHostedFeature {
     let
       # immich machine learning is broken on intel GPU (openVINO)
       # fall back to CPU for now
-      immich-machine-learning-cpu = pkgs.immich-machine-learning.overrideAttrs (old: {
+      immich-ml-cpu = pkgs.immich-ml.overrideAttrs (old: {
         postPatch = (old.postPatch or "") + ''
           substituteInPlace immich_ml/models/constants.py \
             --replace-fail '    "OpenVINOExecutionProvider",' ""
@@ -77,7 +77,7 @@ lib.custom.mkSelfHostedFeature {
           host = "0.0.0.0";
           mediaLocation = "/var/lib/immich";
           package = pkgs.immich.override {
-            "immich-machine-learning" = immich-machine-learning-cpu;
+            immich-ml = immich-ml-cpu;
           };
           machine-learning = {
             enable = true;
