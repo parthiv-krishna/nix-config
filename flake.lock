@@ -44,11 +44,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1795831542,
-        "narHash": "sha256-7o+J1YicVd0q4uehW0pbSHspJ8Llq2sdCxVylBX8YQE=",
+        "lastModified": 1796283969,
+        "narHash": "sha256-YOp7WE2U/gybjqnPvh1Kp1WFgc/RF6CkYMPW9t6E1Dc=",
         "owner": "parthiv-krishna",
         "repo": "controlroom",
-        "rev": "079674b13cc6addd9747993d29f01b4818f776b0",
+        "rev": "aa36a13af3b739e88fa318c77cdfa3cb307ce316",
         "type": "github"
       },
       "original": {
