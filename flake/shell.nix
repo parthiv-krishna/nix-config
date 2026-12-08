@@ -13,6 +13,7 @@
       bash
       coreutils
       curl
+      forgejo-cli
       git
       gnugrep
       gnused

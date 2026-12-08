@@ -23,3 +23,16 @@ jobs:
           nix develop .#update --command bash ./scripts/update-caddy-and-commit.sh ./modules/features/selfhosted/base.nix
       - name: Push
         run: git push origin HEAD:main
+      - name: Dispatch CI
+        env:
+          TOKEN: ${{ forgejo.token }}
+          SERVER_URL: ${{ forgejo.server_url }}
+          REPOSITORY: ${{ forgejo.repository }}
+        run: |
+          XDG_DATA_HOME="$(mktemp -d "$RUNNER_TEMP/fj.XXXXXX")"
+          export XDG_DATA_HOME
+          trap 'rm -rf "$XDG_DATA_HOME"' EXIT
+          printf "%s\n" "$TOKEN" | nix develop .#update --command \
+            fj --host "$SERVER_URL" auth add-token
+          nix develop .#update --command \
+            fj --host "$SERVER_URL" actions --repo "$REPOSITORY" dispatch ci.yaml main
