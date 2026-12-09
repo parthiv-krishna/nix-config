@@ -32,7 +32,7 @@ lib.custom.mkFeature {
 
       environment.systemPackages = with pkgs; [
         intel-gpu-tools
-        nvtopPackages.intel
+        nvtop
       ];
     };
 }

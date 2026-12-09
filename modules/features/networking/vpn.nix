@@ -254,7 +254,7 @@ lib.custom.mkFeature {
       vpnNamespaces.${namespace} = {
         enable = true;
         wireguardConfigFile = wgConfigPath;
-        accessibleFrom = [ "127.0.0.1" ];
+        allowedIngress = [ "127.0.0.1" ];
       };
 
       custom.features.systemd.zulip-notifiers.notifiers = {

@@ -58,7 +58,7 @@ lib.custom.mkFeature {
         ];
 
         environment.systemPackages = with pkgs; [
-          nvtopPackages.nvidia
+          nvtop
         ];
 
         nixpkgs.config.cudaCapability = cfg.cudaCapability;
