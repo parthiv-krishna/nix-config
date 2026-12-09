@@ -1,4 +1,4 @@
-{ ... }:
+{ lib, ... }:
 {
   imports = [
     ./disks.nix
@@ -13,6 +13,8 @@
     systemd-boot.enable = true;
     efi.canTouchEfiVariables = true;
   };
+
+  services.openssh.openFirewall = lib.mkForce false;
 
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
