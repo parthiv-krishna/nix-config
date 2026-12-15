@@ -23,6 +23,9 @@ lib.custom.mkSelfHostedFeature {
       secretsRoot = "harmonia";
     in
     {
+      # allow forgejo CI jobs that require caching to run here
+      custom.features.services.forgejo-runner.extraLabels = [ "cache" ];
+
       services.harmonia.cache = {
         enable = true;
         signKeyPaths = [ config.sops.secrets."${secretsRoot}/signing-key".path ];

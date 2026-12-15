@@ -266,10 +266,10 @@
     "nix-config-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796281231,
-        "narHash": "sha256-BCpG25ml4J5QzVEMPhldU2a40Q8aDKdjRDINIEEYsHU=",
+        "lastModified": 1797377616,
+        "narHash": "sha256-gVwE8xguvL4z/f6BuJJJqF0U27EtE98eb7OqRR8zxVY=",
         "ref": "main",
-        "rev": "70f2d67cbe31b08d237013fcd807562184ecdd37",
+        "rev": "10eaebb81b955102bff9f61060b6d01037483254",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/parthiv-krishna/nix-config-secrets.git"

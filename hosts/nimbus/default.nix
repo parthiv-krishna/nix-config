@@ -42,6 +42,7 @@
 
         gatus.enable = true;
         grafana.enable = true;
+        harmonia.enable = true;
         homepage.enable = true;
         loki.enable = true;
         prometheus.enable = true;
@@ -53,9 +54,9 @@
         vaultwarden.enable = true;
       };
 
-      # builds and deploys tinypaas apps (jobs with `runs-on: tinypaas`)
       services.forgejo-runner = {
         enable = true;
+        timeout = "24h";
         cpuQuota = "200%";
         memoryMax = "6G";
       };
