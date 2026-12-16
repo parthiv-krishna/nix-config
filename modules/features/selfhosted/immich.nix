@@ -54,55 +54,37 @@ lib.custom.mkSelfHostedFeature {
     }
   ];
 
-  serviceConfig =
-    _cfg:
-    { pkgs, ... }:
-    let
-      # immich machine learning is broken on intel GPU (openVINO)
-      # fall back to CPU for now
-      immich-ml-cpu = pkgs.immich-ml.overrideAttrs (old: {
-        postPatch = (old.postPatch or "") + ''
-          substituteInPlace immich_ml/models/constants.py \
-            --replace-fail '    "OpenVINOExecutionProvider",' ""
-        '';
-        pytestFlags = (old.pytestFlags or [ ]) ++ [
-          "--deselect=test_main.py::TestOrtSessions::test_sets_openvino_provider_if_available"
-        ];
-      });
-    in
-    {
-      services = {
-        immich = {
+  serviceConfig = _cfg: _: {
+    services = {
+      immich = {
+        enable = true;
+        host = "0.0.0.0";
+        mediaLocation = "/var/lib/immich";
+        machine-learning = {
           enable = true;
-          host = "0.0.0.0";
-          mediaLocation = "/var/lib/immich";
-          package = pkgs.immich.override {
-            immich-ml = immich-ml-cpu;
+          environment = {
+            MACHINE_LEARNING_MODEL_REVISION = "v2";
+            MPLCONFIGDIR = "/var/lib/immich/matplotlib";
+            HF_HOME = "/var/lib/immich/hf-cache";
+            TRANSFORMERS_CACHE = "/var/lib/immich/hf-cache";
           };
-          machine-learning = {
-            enable = true;
-            environment = {
-              MPLCONFIGDIR = "/var/lib/immich/matplotlib";
-              HF_HOME = "/var/lib/immich/hf-cache";
-              TRANSFORMERS_CACHE = "/var/lib/immich/hf-cache";
-            };
-          };
-          # Allow access to all acceleration devices
-          accelerationDevices = null;
         };
+        # Allow access to all acceleration devices
+        accelerationDevices = null;
       };
-
-      users.users.immich.extraGroups = [
-        "video"
-        "render"
-      ];
-
-      # Don't backup transcoded videos or thumbnails
-      custom.features.storage.restic.excludePaths = [
-        "/var/lib/immich/encoded-video"
-        "/var/lib/immich/thumbs"
-        "/var/lib/immich/matplotlib"
-        "/var/lib/immich/hf-cache"
-      ];
     };
+
+    users.users.immich.extraGroups = [
+      "video"
+      "render"
+    ];
+
+    # Don't backup transcoded videos or thumbnails
+    custom.features.storage.restic.excludePaths = [
+      "/var/lib/immich/encoded-video"
+      "/var/lib/immich/thumbs"
+      "/var/lib/immich/matplotlib"
+      "/var/lib/immich/hf-cache"
+    ];
+  };
 }
