@@ -59,6 +59,7 @@ in
       meta = {
         agent_users = {
           enable = true;
+          configureForgejo = true;
           users.public.groups = [ "systemd-journal" ];
         };
         auto-upgrade.dates = "13:00";

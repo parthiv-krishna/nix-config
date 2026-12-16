@@ -4,12 +4,12 @@ let
     extraSpecialArgs = {
       inherit inputs;
     };
-    sharedModules = [
-      inputs.sops-nix.homeManagerModules.sops
-      inputs.nix-colors.homeManagerModules.default
-      inputs.nixvim.homeModules.nixvim
-    ];
     users.parthiv = {
+      imports = [
+        inputs.sops-nix.homeManagerModules.sops
+        inputs.nix-colors.homeManagerModules.default
+        inputs.nixvim.homeModules.nixvim
+      ];
       home.stateVersion = stateVersion;
     };
     backupFileExtension = "bak";

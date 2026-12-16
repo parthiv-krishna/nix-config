@@ -58,7 +58,7 @@ rec {
             (
               if homeConfig != null || homeImports != [ ] then
                 {
-                  home-manager.sharedModules = [
+                  home-manager.users.parthiv.imports = [
                     (
                       {
                         lib,
@@ -110,7 +110,7 @@ rec {
             (
               if homeConfig != null || homeImports != [ ] then
                 {
-                  home-manager.sharedModules = [
+                  home-manager.users.parthiv.imports = [
                     (
                       {
                         lib,
