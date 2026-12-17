@@ -1,0 +1,20 @@
+name: "Diagnostic: x86 without Controlroom"
+on:
+  workflow_dispatch:
+concurrency:
+  group: diagnostic-nimbus-without-controlroom
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: nimbus
+    steps:
+      - uses: https://data.forgejo.org/actions/checkout@v4
+      - name: Build x86_64 CI without Controlroom
+        env:
+          KEY: ${{ secrets.NIX_CONFIG_SECRETS_READ_SSH_PRIVATE_KEY }}
+        run: |
+          install -m 600 <(printf '%s\n' "$KEY") "$RUNNER_TEMP/key"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/key"
+          nix build -L --impure --no-write-lock-file \
+            --out-link "$HOME/gcroots/diagnostic-x86-without-controlroom" \
+            --file ./scripts/ci-without-controlroom.nix
